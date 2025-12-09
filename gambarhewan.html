@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Picker - Desain Modern</title>
+    <style>
+        /* --- DESAIN MODERN --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            text-align: center;
+            /* Latar Belakang Gradien */
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 28px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        /* --- Input Dropdown --- */
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        select {
+            padding: 12px 15px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 2px solid #3498db;
+            background-color: white;
+            color: #2c3e50;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        select:hover {
+            border-color: #2980b9;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- Kontainer Gambar (Kartu Efek) --- */
+        #imageContainer {
+            margin-top: 40px;
+            width: 80%;
+            max-width: 500px;
+            min-height: 350px; 
+            border: none; /* Hapus border lama */
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); /* Bayangan yang lebih dalam */
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease;
+            overflow: hidden;
+        }
+        
+        /* --- Gambar yang Ditampilkan --- */
+        #displayImage {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            object-fit: contain; /* Pastikan gambar terlihat penuh tanpa terpotong */
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🖼️ Image Picker Praktikum</h2>
+
+    <label for="imageSelect">Pilih Gambar Hewan:</label>
+    <select id="imageSelect" onchange="displaySelectedImage()">
+        <option value="">-- Pilih salah satu --</option>
+        <option value="https://i.natgeofe.com/k/556d79a8-3d06-4755-9195-57a69a90353a/bison-closeup-head_3x2.jpg">Bison</option>
+        <option value="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Gorille.jpg/1200px-Gorille.jpg">Gorila</option>
+        <option value="https://assets.pikiran-rakyat.com/crop/0x0:0x0/720x0/webp/photo/2024/05/04/266520415.jpg">Beruang</option>
+        <option value="https://a-z-animals.com/media/animals/images/original/siberian_tiger.jpg">Harimau</option>
+        <option value="http://cms.bbcearth.com/sites/default/files/inline-images/Fox-calling_Fox-Factfile_BBC-Earth-Factfiles.jpg">Rubah</option>
+        <option value="https://images.pexels.com/photos/86596/owl-bird-eyes-eagle-owl-86596.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500">Burung Hantu</option>
+    </select>
+
+    <div id="imageContainer">
+        <img id="displayImage" src="" alt="Gambar Pilihan" style="display: none;">
+    </div>
+
+    <script src="script.js"></script> 
+
+</body>
+</html>

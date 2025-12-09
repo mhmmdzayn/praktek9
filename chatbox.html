@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbox</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh; 
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;
+        }
+       
+        #chatbox-container {
+            width: 80%; 
+            max-width: 600px;
+            height: 90vh;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background-color: white;
+            border-radius: 6px;
+            overflow: hidden;
+            
+     
+            display: flex;
+            flex-direction: column;
+        }
+
+        #message-display {
+            flex-grow: 1;
+            padding: 10px;
+            overflow-y: auto; 
+            background-color: #ffffff;
+            font-size: 14px;
+            white-space: pre-wrap; 
+        }
+
+        #message-input-area {
+            display: flex;
+            border-top: 1px solid #ccc;
+        }
+
+        #message-input {
+            flex-grow: 1;
+            padding: 8px 10px;
+            border: none; 
+            outline: none;
+            font-size: 14px;
+        }
+
+        #send-button {
+            padding: 8px 12px;
+            background-color: #e9e9e9;
+            color: #333;
+            border: none;
+            border-left: 1px solid #ccc;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        #send-button:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="chatbox-container">
+        <div id="message-display">
+            hello
+            Apa kabar Zein ganteng
+            Baik ya ?
+            iya nih
+        </div>
+
+        <div id="message-input-area">
+            <input type="text" id="message-input" placeholder="Ketik pesan..." onkeydown="handleKeyPress(event)">
+            <button id="send-button" onclick="sendMessage()">Kirim</button>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            const inputElement = document.getElementById('message-input');
+            const messageDisplay = document.getElementById('message-display');
+            
+            const messageText = inputElement.value;
+
+            if (messageText.trim() !== "") {
+                messageDisplay.textContent += '\n' + messageText; 
+
+                inputElement.value = '';
+
+                messageDisplay.scrollTop = messageDisplay.scrollHeight;
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+    </script>
+
+</body>
+</html>
